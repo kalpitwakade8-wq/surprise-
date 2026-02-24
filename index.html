@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<style>
+:root{
+    --box-color:#ff4757;
+    --ribbon-color:#ffd700;
+}
+
+body{
+    margin:0;
+    font-family:Segoe UI;
+    overflow-x:hidden;
+    text-align:center;
+}
+
+/* Animated Background */
+.photo-bg{
+    background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+    background-size:400% 400%;
+    animation:bgMove 10s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Balloons */
+.balloon{
+    position:fixed;
+    bottom:-100px;
+    font-size:30px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-120vh);}
+}
+
+/* Gift Box */
+#gift-wrapper{
+    margin-top:15vh;
+}
+
+.gift-box{
+    position:relative;
+    width:150px;
+    height:130px;
+    background:var(--box-color);
+    margin:50px auto;
+    cursor:pointer;
+    border-radius:0 0 5px 5px;
+}
+
+.lid{
+    position:absolute;
+    height:30px;
+    width:160px;
+    background:var(--box-color);
+    top:-30px;
+    left:-5px;
+    border-radius:5px;
+    transition:0.5s;
+}
+
+.ribbon-v{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    width:30px;
+    height:100%;
+    background:var(--ribbon-color);
+}
+
+.bow{
+    position:absolute;
+    top:-20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:40px;
+    height:20px;
+    background:var(--ribbon-color);
+    border-radius:50% 50% 0 0;
+}
+
+.gift-box:hover .lid{
+    transform:translateY(-10px) rotate(-5deg);
+}
+
+/* Video */
+#videoContainer{
+    display:none;
+    margin-top:40px;
+}
+
+/* Gallery */
+#gallery{
+    display:none;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    padding:50px 20px;
+}
+
+.polaroid{
+    background:white;
+    padding:15px 15px 30px 15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    opacity:0;
+    transform:scale(0.5);
+    transition:0.6s;
+    border-radius:10px;
+}
+
+.polaroid img{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+}
+
+.caption{
+    margin-top:10px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.reveal{
+    opacity:1 !important;
+    transform:scale(1) rotate(var(--r)) !important;
+}
+</style>
+</head>
+
+<body>
+
+<div id="balloon-container"></div>
+
+<div id="gift-wrapper">
+    <h1 style="color:#ff4757;">Happy Birthday mittar 🎂</h1>
+    <p>Click the gift 🎁</p>
+    <div class="gift-box" onclick="openGift()">
+        <div class="lid">
+            <div class="bow"></div>
+        </div>
+        <div class="ribbon-v"></div>
+    </div>
+</div>
+
+<!-- Surprise Video -->
+<div id="videoContainer">
+    <video id="surpriseVideo" width="320" controls>
+        <source src="surprise.mp4" type="video/mp4">
+    </video>
+</div>
+
+<!-- Gallery -->
+<div id="gallery">
+    <div class="polaroid" style="--r:-3deg;"><img src="photo1.jpg"><div class="caption">🫂</div></div>
+    <div class="polaroid" style="--r:2deg;"><img src="photo2.jpg"><div class="caption">Neetwala 👨‍⚕️</div></div>
+    <div class="polaroid" style="--r:-2deg;"><img src="photo3.jpg"><div class="caption">😎</div></div>
+    <div class="polaroid" style="--r:4deg;"><img src="photo4.jpg"><div class="caption">🫅</div></div>
+    <div class="polaroid" style="--r:-4deg;"><img src="photo5.jpg"><div class="caption">Friends 💕</div></div>
+</div>
+
+<audio id="bdaySong" src="song.mp4"></audio>
+
+<script>
+// Balloons
+const container=document.getElementById('balloon-container');
+for(let i=0;i<20;i++){
+    const b=document.createElement('div');
+    b.className='balloon';
+    b.innerHTML="🎈💕🎈";
+    b.style.left=Math.random()*100+"vw";
+    b.style.animationDelay=Math.random()*5+"s";
+    container.appendChild(b);
+}
+
+function openGift(){
+    document.getElementById('gift-wrapper').style.display='none';
+
+    const videoBox = document.getElementById('videoContainer');
+    const video = document.getElementById('surpriseVideo');
+
+    videoBox.style.display = "block";
+    video.play();
+
+    video.onended = function(){
+        videoBox.style.display = "none";
+
+        const gallery=document.getElementById('gallery');
+        gallery.style.display='flex';
+        document.body.classList.add('photo-bg');
+
+        document.getElementById('bdaySong').play();
+
+        const photos=document.querySelectorAll('.polaroid');
+        photos.forEach((photo,index)=>{
+            setTimeout(()=>{
+                photo.classList.add('reveal');
+            },index*400);
+        });
+    }
+}
+</script>
+
+</body>
+</html>
